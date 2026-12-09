@@ -1,0 +1,17 @@
+{
+  "name": "lerno",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.12.4",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14"
+  }
+}
