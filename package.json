@@ -6,12 +6,26 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "check-types": "turbo run check-types"
+    "check-types": "turbo run check-types",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "devDependencies": {
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "prettier": "^3.10.2",
     "turbo": "^2.11.14"
+  },
+  "lint-staged": {
+    "**/*.{json,css,md,yml,yaml}": "prettier --write",
+    "apps/web/**/*.{js,jsx,ts,tsx}": [
+      "pnpm --filter ./apps/web exec eslint --fix",
+      "prettier --write"
+    ],
+    "apps/api/**/*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "pnpm --filter ./apps/api exec eslint --fix",
+      "prettier --write"
+    ]
   }
 }
