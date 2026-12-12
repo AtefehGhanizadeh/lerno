@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lerno-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lerno
+      POSTGRES_PASSWORD: lerno_dev_password
+      POSTGRES_DB: lerno
+    ports:
+      - '5433:5432'
+    volumes:
+      - lerno-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  lerno-postgres-data:
